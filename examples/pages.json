@@ -1,0 +1,83 @@
+[
+  {
+    "file": "pagina-01.jpg",
+    "title": "Il golfo di Napoli",
+    "prints": [
+      {
+        "file": "01-capri.jpg",
+        "center": [
+          0.319375,
+          0.44374998728434245
+        ]
+      },
+      {
+        "file": "02-amalfi.jpg",
+        "center": [
+          0.7659374809265137,
+          0.24995443979899087
+        ]
+      },
+      {
+        "file": "03-napoli.jpg",
+        "center": [
+          0.7618750190734863,
+          0.7180338287353516
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pagina-02.jpg",
+    "title": "Viaggio a nord",
+    "prints": [
+      {
+        "file": "05-firenze.jpg",
+        "center": [
+          0.695625,
+          0.4330078125
+        ]
+      },
+      {
+        "file": "04-pompei.jpg",
+        "center": [
+          0.2459375,
+          0.23876953760782876
+        ]
+      },
+      {
+        "file": "06-genova.jpg",
+        "center": [
+          0.250625,
+          0.70052734375
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pagina-03.jpg",
+    "title": "Acqua e luce",
+    "prints": [
+      {
+        "file": "09-venezia.jpg",
+        "center": [
+          0.31874999046325686,
+          0.44110024770100914
+        ]
+      },
+      {
+        "file": "07-sanremo.jpg",
+        "center": [
+          0.759375,
+          0.2549218813578288
+        ]
+      },
+      {
+        "file": "08-bellagio.jpg",
+        "center": [
+          0.7615624809265137,
+          0.7182877604166666
+        ]
+      }
+    ]
+  }
+]

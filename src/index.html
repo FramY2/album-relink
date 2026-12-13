@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__APP_HASH__' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src blob:; style-src 'unsafe-inline'; font-src data:; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Album Relink</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <a class="skip" href="#sheet" data-it="Vai alla pagina dell’album">Skip to the album page</a>
+  <header class="mast">
+    <div class="brand">
+      <svg viewBox="0 0 42 39" width="40" height="38" aria-hidden="true">
+        <path d="M1 7c7-1 14 0 20 4v25c-6-4-13-5-20-4ZM41 7c-7-1-14 0-20 4v25c6-4 13-5 20-4Z" fill="#9e4127"/>
+        <path d="M21 36V10M5 4c5-1 11 1 16 6 5-5 11-7 16-6v23c-7 0-12 3-16 7-5-5-10-7-16-7Z" stroke="#fffaf2" stroke-width="1.7" fill="#b6502e"/>
+        <path d="M21 11v22M9 22l3-6 2 4 2-1 2 5m7-2 5-6 4 4M9 25l9 2m7 0 9-3" stroke="#fffaf2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="27" cy="13" r="1.6" fill="#fffaf2"/>
+      </svg><span>Album Relink</span>
+    </div>
+    <div class="project">
+      <button id="title" title="Rename album" data-it-title="Rinomina album"><span id="albumTitle">Viaggio in Italia</span><i data-icon="edit"></i></button>
+      <span class="samplemark" id="samplemark" data-it="Esempio">Example</span>
+      <div id="language" role="group" aria-label="Editor language" data-it-aria-label="Lingua dell’editor">
+        <button type="button" lang="en" data-lang="en" title="English" aria-label="EN · English" aria-pressed="true">EN</button>
+        <button type="button" lang="it" data-lang="it" title="Italiano" aria-label="IT · Italiano" aria-pressed="false">IT</button>
+      </div>
+    </div>
+    <div class="global">
+      <button id="new" class="outline"><i data-icon="add"></i><span data-it="Nuovo album">New album</span></button>
+      <button id="save" class="ghost" title="Save editable project" data-it-title="Salva progetto modificabile" aria-label="Save editable project" data-it-aria-label="Salva progetto modificabile"><i data-icon="save"></i></button>
+      <button id="export" class="primary"><i data-icon="download"></i><span><span data-it="Esporta">Export</span><span class="wide"> album</span></span></button>
+      <button class="ghost" id="more" aria-label="More actions" data-it-aria-label="Altre azioni" aria-expanded="false" aria-controls="menu"><i data-icon="more"></i></button>
+      <div id="menu" hidden>
+        <button data-act="open"><i data-icon="open"></i><span data-it="Apri progetto">Open project</span></button>
+        <button data-act="save"><i data-icon="save"></i><span data-it="Salva progetto">Save project</span></button>
+        <button data-act="map"><i data-icon="link"></i><span data-it="Scarica mappa JSON">Download JSON map</span></button>
+        <button data-act="rerun"><i data-icon="refresh"></i><span data-it="Ripeti analisi">Run matching again</span></button>
+        <button data-act="demo"><i data-icon="book"></i><span data-it="Apri esempio">Open example</span></button>
+        <button data-act="help"><i data-icon="info"></i><span data-it="Guida e crediti">Help and credits</span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <aside class="pages" aria-labelledby="pagesTitle">
+      <div class="head"><h2 id="pagesTitle" data-it="Pagine">Pages</h2><span id="pagesCount" class="meta"></span></div>
+      <nav id="pageList" aria-label="Select a page" data-it-aria-label="Seleziona pagina"></nav>
+      <button id="addPages" class="outline"><i data-icon="add"></i><span data-it="Aggiungi pagine">Add pages</span></button>
+      <div class="local"><i data-icon="lock"></i><span data-it="Solo su questo dispositivo">On this device only</span></div>
+    </aside>
+    <div class="work">
+      <section id="workspace" aria-label="Album page" data-it-aria-label="Pagina dell’album">
+        <div class="tools">
+          <div class="page-nav">
+            <button id="prev" class="ghost" aria-label="Previous page" data-it-aria-label="Pagina precedente"><i data-icon="left"></i></button>
+            <span id="pageLabel"></span>
+            <button id="next" class="ghost" aria-label="Next page" data-it-aria-label="Pagina successiva"><i data-icon="right"></i></button>
+          </div>
+          <div class="actions">
+            <button id="undo" class="ghost" aria-label="Undo last change" data-it-aria-label="Annulla l’ultima modifica" title="Undo last change" data-it-title="Annulla l’ultima modifica" disabled><i data-icon="undo"></i></button>
+            <span class="divider"></span>
+            <button id="draw" aria-pressed="false" class="outline"><i data-icon="draw"></i>Link manually</button>
+          </div>
+        </div>
+        <div id="frame">
+          <div id="surface">
+            <div id="sheet" tabindex="-1">
+              <img id="pageImage" alt="" draggable="false">
+              <svg id="regions" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="markers"></div>
+            </div>
+          </div>
+        </div>
+        <div class="canvas-foot">
+          <span id="pageNote"></span>
+          <div class="zoom">
+            <button class="ghost" id="out" aria-label="Zoom out" data-it-aria-label="Riduci"><i data-icon="min"></i></button>
+            <button class="ghost" id="zoomLevel" title="Fit to screen" data-it-title="Adatta alla finestra">100%</button>
+            <button class="ghost" id="in" aria-label="Zoom in" data-it-aria-label="Ingrandisci"><i data-icon="add"></i></button>
+            <span class="divider"></span>
+            <button class="ghost" id="fit" title="Fit to screen" data-it-title="Adatta alla finestra" aria-label="Fit to screen" data-it-aria-label="Adatta alla finestra"><i data-icon="focus"></i></button>
+          </div>
+        </div>
+      </section>
+      <section class="film" aria-labelledby="photosTitle">
+        <div class="head">
+          <h2 id="photosTitle"><span data-it="Originali">Originals</span> <span class="meta" id="photoCount"></span></h2>
+          <div class="actions">
+            <label for="filter" class="sr" data-it="Filtra originali">Filter originals</label>
+            <select id="filter"><option value="all" data-it="Tutti">All</option><option value="free" data-it="Senza conferma">Unconfirmed</option><option value="linked" data-it="Confermati">Confirmed</option></select>
+            <button class="ghost" id="addPhotos"><i data-icon="add"></i><span><span data-it="Aggiungi">Add</span><span class="wide" data-it=" foto"> photos</span></span></button>
+          </div>
+        </div>
+        <div id="photos" aria-label="Original scans" data-it-aria-label="Scansioni originali"></div>
+      </section>
+    </div>
+    <aside id="review" aria-labelledby="reviewTitle">
+      <div class="review-head"><h2 id="reviewTitle" data-it="Collegamenti">Matches</h2><button class="ghost" id="rerun" title="Run matching again" data-it-title="Ripeti analisi" aria-label="Run matching again" data-it-aria-label="Ripeti analisi"><i data-icon="refresh"></i></button></div>
+      <div class="progress-label"><span id="countLabel"></span><button id="bulk" class="text" data-it="Rivedi tutti">Review all</button></div>
+      <div class="progress" aria-hidden="true"><div id="meter"></div></div>
+      <div id="inspector"></div>
+    </aside>
+  </main>
+  <dialog id="modal" aria-labelledby="modalHeading"><div id="modalBody"></div></dialog>
+  <dialog id="busy" aria-labelledby="busyTitle">
+    <div class="loader"><h2 id="busyTitle" data-it="Confronto in corso">Matching photos</h2><p id="busyNote" role="status"></p><progress id="activity"></progress><button id="cancel" class="outline" data-it="Annulla">Cancel</button></div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <input id="projectFile" type="file" accept=".zip,application/zip" hidden>
+  <input id="extra" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <noscript>Open this file in a browser with JavaScript enabled to use Album Relink.</noscript>
+  <script type="application/json" id="data">/*SAMPLE*/</script>
+  <script type="application/json" id="licenseData">/*LICENSES*/</script>
+  <script type="text/plain" id="engine">/*ENGINE*/</script>
+  <script>/*MAIN*/</script>
+</body>
+</html>

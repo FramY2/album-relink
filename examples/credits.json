@@ -1,0 +1,92 @@
+[
+  {
+    "file": "01-capri.jpg",
+    "title": "Capri",
+    "label": "L’isola vista dalla penisola sorrentina",
+    "labelEn": "The island seen from the Sorrento Peninsula",
+    "source": "https://www.loc.gov/pictures/item/2001700770/",
+    "image": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/06400/06431v.jpg",
+    "rights": "No known restrictions on reproduction.",
+    "credit": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmsc-06431"
+  },
+  {
+    "file": "02-amalfi.jpg",
+    "title": "Amalfi",
+    "label": "Sotto il pergolato dei Cappuccini",
+    "labelEn": "Beneath the Capuchins’ pergola",
+    "source": "https://www.loc.gov/item/2001700908/",
+    "image": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/06500/06568v.jpg",
+    "rights": "No known restrictions on reproduction.",
+    "credit": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmsc-06568"
+  },
+  {
+    "file": "03-napoli.jpg",
+    "title": "Napoli",
+    "label": "Le barche sul lungomare di via Partenope",
+    "labelEn": "Boats along the Via Partenope waterfront",
+    "source": "https://www.loc.gov/item/2001700901/",
+    "image": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/06500/06561v.jpg",
+    "rights": "No known restrictions on reproduction.",
+    "credit": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmsc-06561"
+  },
+  {
+    "file": "04-pompei.jpg",
+    "title": "Pompei",
+    "label": "Il Vesuvio oltre gli scavi",
+    "labelEn": "Mount Vesuvius beyond the ruins",
+    "source": "https://www.loc.gov/pictures/item/2001700924/",
+    "image": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/06500/06584v.jpg",
+    "rights": "No known restrictions on reproduction.",
+    "credit": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmsc-06584"
+  },
+  {
+    "file": "05-firenze.jpg",
+    "title": "Firenze",
+    "label": "Il Battistero di San Giovanni",
+    "labelEn": "The Baptistery of San Giovanni",
+    "source": "https://www.loc.gov/pictures/item/2001700797/",
+    "image": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/06400/06457v.jpg",
+    "rights": "No known restrictions on reproduction.",
+    "credit": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmsc-06457"
+  },
+  {
+    "file": "06-genova.jpg",
+    "title": "Genova",
+    "label": "Le scogliere di Quinto al Mare",
+    "labelEn": "The cliffs of Quinto al Mare",
+    "source": "https://www.loc.gov/resource/ppmsc.06522/",
+    "image": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/06500/06522v.jpg",
+    "rights": "No known restrictions on reproduction.",
+    "credit": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmsc-06522"
+  },
+  {
+    "file": "07-sanremo.jpg",
+    "title": "Sanremo",
+    "label": "Le vele nel porto",
+    "labelEn": "Sails in the port",
+    "source": "https://www.loc.gov/pictures/item/2001699351/",
+    "image": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/05900/05986v.jpg",
+    "rights": "No known restrictions on reproduction.",
+    "credit": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmsc-05986"
+  },
+  {
+    "file": "08-bellagio.jpg",
+    "title": "Bellagio",
+    "label": "I giardini sul lago di Como",
+    "labelEn": "Gardens on the shores of Lake Como",
+    "source": "https://www.loc.gov/resource/ppmsc.06745/",
+    "image": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/06700/06745v.jpg",
+    "rights": "No known restrictions on reproduction.",
+    "credit": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmsc-06745"
+  },
+  {
+    "file": "09-venezia.jpg",
+    "title": "Venezia",
+    "label": "Le gondole sul Canal Grande",
+    "labelEn": "Gondolas on the Grand Canal",
+    "source": "https://www.loc.gov/pictures/item/2001701019/",
+    "image": "https://tile.loc.gov/storage-services/service/pnp/ppmsc/06600/06679v.jpg",
+    "rights": "No known restrictions on reproduction.",
+    "credit": "Library of Congress, Prints & Photographs Division, LC-DIG-ppmsc-06679"
+  }
+]
