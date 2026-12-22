@@ -1,4 +1,4 @@
-import { chromium } from 'playwright'
+import { chromium, firefox } from 'playwright'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -12,8 +12,8 @@ const input=name=>path.join(root,'examples',name)
 const app=pathToFileURL(path.join(root,'dist','Album-Relink.html')).href
 const require=createRequire(import.meta.url)
 
-async function setup(t, viewport={width:1366,height:900}){
-  const browser=await chromium.launch()
+async function setup(t, viewport={width:1366,height:900}, engine=chromium){
+  const browser=await engine.launch()
   t.after(()=>browser.close())
   const page=await browser.newPage({offline:true,viewport,reducedMotion:'reduce'})
   const issues=[]
@@ -35,8 +35,21 @@ async function setup(t, viewport={width:1366,height:900}){
   return {page,issues,click,download}
 }
 
-test('standalone app reviews duplicates, saves and reloads the project, and exports only confirmed originals', {timeout:90000}, async t=>{
-  const {page,issues,click,download}=await setup(t)
+const browsers=process.platform==='linux'||process.env.ALBUM_TEST_FIREFOX==='1' ? [chromium,firefox] : [chromium]
+
+test('the offline editors reopen the same project and export only confirmed originals', async t=>{
+  let shared
+  for(const engine of browsers){
+    await t.test(engine.name()+' reviews duplicates, saves and reloads the project', {timeout:90000}, async child=>{
+      const saved=await reviewAndExport(child,engine,shared)
+      if(engine===chromium) shared=saved
+    })
+    assert.ok(shared,'A common Chromium project ZIP is required')
+  }
+})
+
+async function reviewAndExport(t,engine,shared){
+  const {page,issues,click,download}=await setup(t,undefined,engine)
   await page.locator('[data-lang=it]').click()
   assert.equal(await page.locator('.thumb').count(),10)
   assert.equal(await page.locator('.page-option').count(),3)
@@ -58,7 +71,18 @@ test('standalone app reviews duplicates, saves and reloads the project, and expo
   assert.equal(project.photos.length,10)
   assert.equal(project.links.filter(l=>l.status==='confirmed').length,2)
   assert.equal(project.links[0].caption,'Capri · 1900')
-  await page.locator('#projectFile').setInputFiles(zip.path)
+  const saved={name:zip.name,mimeType:'application/zip',buffer:await readFile(zip.path)}
+  for(const archive of shared ? [saved,shared] : [saved]){
+    await page.reload()
+    await page.locator('.ambiguous.marker').waitFor()
+    await page.locator('#projectFile').setInputFiles(archive)
+    await verifyAlbum(page,click,download)
+  }
+  assert.deepEqual(issues,[])
+  return saved
+}
+
+async function verifyAlbum(page,click,download){
   await page.locator('#busy').waitFor({state:'hidden',timeout:30000})
   await page.locator('#samplemark').waitFor({state:'hidden'})
   assert.equal(await page.locator('.marker').count(),2)
@@ -73,8 +97,7 @@ test('standalone app reviews duplicates, saves and reloads the project, and expo
   const capri=manifest.photos.find(f=>f.name==='01-capri.jpg')
   assert.deepEqual(Buffer.from(out.files[capri.path]),await readFile(input('originals/01-capri.jpg')))
   assert.ok(out.files['index.html'])
-  assert.deepEqual(issues,[])
-})
+}
 
 test('real local imports use the worker, preserve manual choices and support cancellation', {timeout:120000}, async t=>{
   const {page,issues,click,download}=await setup(t)

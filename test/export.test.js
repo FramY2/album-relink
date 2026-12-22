@@ -5,10 +5,20 @@ import { join, dirname } from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
 import { build } from 'esbuild'
-import { chromium } from 'playwright'
+import { chromium, firefox } from 'playwright'
 import { strFromU8, unzipSync } from 'fflate'
 import { buildManifest, exportAlbum } from '../src/export.js'
 import { setLanguage } from '../src/i18n.js'
+
+test('README links to the editor and kit for the package version', async () => {
+  const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
+  const release = 'https://github.com/FramY2/album-relink/releases/'
+  const download = release + 'download/v' + version + '/'
+  assert.equal(readme.match(/\[Download the offline editor\]\(([^)]+)\)/)?.[1], download + 'Album-Relink.html')
+  assert.equal(readme.match(/\[Get the complete kit\]\(([^)]+)\)/)?.[1], download + 'Album-Relink-' + version + '.zip')
+  assert.equal(readme.match(/\[Release notes and checksums\]\(([^)]+)\)/)?.[1], release + 'tag/v' + version)
+})
 
 const polygon = [[.1, .2], [.85, .1], [.8, .8], [.2, .9]]
 const image = (id, name, mime) => ({
@@ -90,10 +100,16 @@ test('unlinked pages work and invalid confirmations cannot silently lose photos'
   assert.throws(() => exportAlbum(album), /corners/)
 })
 
-test('bundled export opens from file offline with accurate regions, zoom, keyboard and download', async t => {
+const readers = process.platform === 'linux' || process.env.ALBUM_TEST_FIREFOX === '1' ? [chromium, firefox] : [chromium]
+for (const engine of readers) {
+  test(engine.name() + ' bundled export opens from file offline with accurate regions, zoom, keyboard and download',
+    t => verifyReader(t, engine))
+}
+
+async function verifyReader(t, engine) {
   const folder = await mkdtemp(join(tmpdir(), 'album-relink-'))
   t.after(() => rm(folder, { recursive: true, force: true }))
-  const browser = await chromium.launch()
+  const browser = await engine.launch()
   t.after(() => browser.close())
   const page = await browser.newPage({ viewport: { width: 1100, height: 800 } })
   page.setDefaultTimeout(5000)
@@ -188,4 +204,4 @@ test('bundled export opens from file offline with accurate regions, zoom, keyboa
   await dialog.waitFor()
   await page.getByRole('button', { name: 'Close' }).click()
   assert.deepEqual(errors, [])
-})
+}

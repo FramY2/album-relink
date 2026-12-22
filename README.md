@@ -4,11 +4,11 @@ Keep the handwritten page. Open the full scan.
 
 When you digitize a family album twice, you might end up with photographs of whole pages and a folder of much sharper individual scans. Album Relink finds where each scan fits, lets you check the match and turns the original pages into a clickable album that works offline.
 
-**[Download the offline editor](https://github.com/FramY2/album-relink/releases/latest/download/Album-Relink.html)** · [Get the complete kit](https://github.com/FramY2/album-relink/releases/download/v0.1.0/Album-Relink-0.1.0.zip) · [Watch the 24-second demo](https://github.com/FramY2/album-relink/raw/refs/heads/main/docs/album-relink-en.mp4)
+**[Download the offline editor](https://github.com/FramY2/album-relink/releases/download/v0.1.0/Album-Relink.html)** · [Get the complete kit](https://github.com/FramY2/album-relink/releases/download/v0.1.0/Album-Relink-0.1.0.zip) · [Watch the 24-second demo](https://github.com/FramY2/album-relink/raw/refs/heads/main/docs/album-relink-en.mp4)
 
 Save `Album-Relink.html` and open it in Chrome or Firefox. The sample album is already inside. No installation or account required.
 
-[Guida in italiano](docs/guida-italiana.md) · [Mobile review](docs/editor-mobile.png) · [Finished album](docs/album.png) · [Release notes and checksums](https://github.com/FramY2/album-relink/releases/latest)
+[Guida in italiano](docs/guida-italiana.md) · [Mobile review](docs/editor-mobile.png) · [Finished album](docs/album.png) · [Release notes and checksums](https://github.com/FramY2/album-relink/releases/tag/v0.1.0)
 
 ![Album Relink reviewing a scan of Capri beside its position on an album page](docs/editor.png)
 
@@ -68,13 +68,13 @@ Open `dist/Album-Relink.html`. No development server is needed. The standalone f
 ### Reproduce the checks
 
 ```sh
-npx playwright install chromium
+npx playwright install chromium firefox
 npm test
 npm run measure
 npm run example:export
 ```
 
-- `npm test` builds the editor and runs unit tests and offline browser flows. These include renamed files, a missing scan, competing originals, manual corrections, cancellation, project recovery, narrow screens and exported ZIP contents.
+- `npm test` builds the editor and runs unit tests and offline browser flows in Chromium. These include renamed files, a missing scan, competing originals, manual corrections, cancellation, project recovery, narrow screens and exported ZIP contents. On Linux, two tests also run in Firefox. One covers duplicate review, project save, reopen and export. The other opens the exported album. Set `ALBUM_TEST_FIREFOX=1` to run them on other systems.
 - `npm run measure` checks each placement and candidate against `examples/pages.json` in Chromium. It writes `examples/matches.json` only after the checks pass.
 - `npm run example:export` rebuilds the editor, reviews the example in Chromium and writes a finished reader, both ZIPs and the documentation screenshots. It opens all nine links offline and compares every exported image with its source.
 - `npm run kit` builds and verifies a portable ZIP with the editor, a finished album, an editable example and guides in both languages.
